@@ -3,6 +3,7 @@ import {createServer} from "node:http";
 import mongoose from "mongoose";
 import cors from "cors";
 import {connectToSocket} from "./controllers/socketManager.js";
+import userRoutes from "./routes/usersRoute.js";
 async function main() {
   await mongoose.connect('mongodb://127.0.0.1:27017/meetora');
 
@@ -17,6 +18,8 @@ const io = connectToSocket(server);
 app.use(cors());
 app.use(express.json({limit:"40kb"}));
 app.use(express.urlencoded({extended:true,limit:"40kb"}));
+app.use("api/v1/users",userRoutes);
+
 app.set("port",(process.env.port || 3000))
 server.listen(app.get("port"),()=>{
     console.log(`listening on port:${port}`);
