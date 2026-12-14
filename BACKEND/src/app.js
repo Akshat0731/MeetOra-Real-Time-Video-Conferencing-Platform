@@ -10,7 +10,7 @@ async function main() {
   // use `await mongoose.connect('mongodb://user:password@127.0.0.1:27017/test');` if your database has auth enabled
 }
 
-const port = 3000;
+const port = process.env.PORT || 8000;
 const app = express();
 const server = createServer(app);
 const io = connectToSocket(server);
@@ -20,13 +20,13 @@ app.use(express.json({limit:"40kb"}));
 app.use(express.urlencoded({extended:true,limit:"40kb"}));
 app.use("/api/v1/users",userRoutes);
 
-app.set("port",(process.env.port || 3000))
+app.set("port",port)
 server.listen(app.get("port"),()=>{
-    console.log(`listening on port:${port}`);
+    // console.log(`listening on port:${port}`);
 });
 
-app.get("/home",(req,res)=>{
-    res.send("HELLO")
-});
+// app.get("/home",(req,res)=>{
+//     res.send("HELLO")
+// });
 
 main().catch(err => console.log(err));
